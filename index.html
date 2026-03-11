@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ollama Voice Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Barra superior -->
+        <header class="top-bar">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i>
+                <h1>Ollama Voice Interface</h1>
+            </div>
+            <div class="header-actions">
+                <select id="voice-select" class="voice-select" title="Seleccionar Voz"></select>
+                <button id="theme-toggle-btn" class="icon-btn" title="Cambiar Tema (Claro/Oscuro)">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="clear-chat-btn" class="icon-btn" title="Limpiar Chat Local">
+                    <i class="fa-solid fa-broom"></i>
+                </button>
+                <button id="new-chat-btn" class="icon-btn" title="Nueva Conversación (/new)">
+                    <i class="fa-regular fa-square-plus"></i>
+                </button>
+                <button id="tts-toggle-btn" class="icon-btn" title="Activar/Desactivar Voz de Respuesta">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Área de chat -->
+        <main class="chat-area" id="chat-container">
+            <div class="message system-msg">
+                <div class="msg-content">
+                    Hola, soy Ollama Puedes escribirme o usar el botón de micrófono para hablarme. 👋
+                </div>
+            </div>
+        </main>
+
+        <!-- Indicador de grabación visual -->
+        <div id="recording-indicator" class="recording-indicator hidden">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring delay"></div>
+            <i class="fa-solid fa-microphone"></i>
+            <span>Escuchando...</span>
+        </div>
+
+        <!-- Área de entrada -->
+        <footer class="input-area">
+            <button id="mic-btn" class="mic-btn" title="Hablar (Activar Micrófono)">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <div class="input-wrapper">
+                <textarea id="message-input" placeholder="Escribe o dicta tu mensaje..." rows="1"></textarea>
+            </div>
+            <button id="send-btn" class="send-btn" title="Enviar Mensaje">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
